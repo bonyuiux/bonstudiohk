@@ -8,3 +8,8 @@ out/
 next-env.d.ts
 .DS_Store
 .impeccable-skill/
+
+# made by scripts/build-images.mjs during the build
+/public/img
+# Cloudflare
+.wrangler

@@ -1,0 +1,16 @@
+{
+  // Cloudflare Workers config. Deploy: npm run deploy (builds, then uploads ./out).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bonstudiohk",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    // /portrait serves portrait.html; unknown addresses get the site's own 404 page
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // the script runs first only so it can redirect www; everything else goes straight to the files
+    "run_worker_first": true
+  }
+}
