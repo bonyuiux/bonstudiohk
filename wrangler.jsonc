@@ -9,9 +9,10 @@
   // no public *.workers.dev address; the site is served from the custom domains below
   "workers_dev": false,
   "preview_urls": false,
+  // live since 2026-12-01 (Framer records removed). www redirects to the bare domain in worker/index.js.
   "routes": [
-    // test address while Framer still serves bonstudiohk.com; replaced by the real domains at launch
-    { "pattern": "new.bonstudiohk.com", "custom_domain": true }
+    { "pattern": "bonstudiohk.com", "custom_domain": true },
+    { "pattern": "www.bonstudiohk.com", "custom_domain": true }
   ],
   "assets": {
     "directory": "./out",
