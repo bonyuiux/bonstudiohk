@@ -3,6 +3,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bonstudiohk",
   "main": "worker/index.js",
+  // building the site is part of deploying it, so it works whatever the dashboard's build command says
+  "build": { "command": "npm run build" },
   "compatibility_date": "2026-11-01",
   // no public *.workers.dev address; the site is served from the custom domains below
   "workers_dev": false,
