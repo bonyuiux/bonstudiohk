@@ -24,3 +24,4 @@ Read `docs/PROJECT-LOG.md` first (status, hosting, domain, next steps) and `docs
 - **Content** lives in `src/content/` (site details, page copy, photo list). Components should not hard-code copy that the owner will want to change.
 - **Leads go to WhatsApp.** Any new contact point must call `track()` from `src/lib/analytics.ts`, or be a plain `<a>` to wa.me / mailto / tel / instagram (auto-tracked by `Analytics.tsx`).
 - Keep existing URLs: they carry the Google ranking from the Framer site.
+- **Hosting:** Cloudflare Workers (static export). A push to `main` deploys automatically. Nothing may need a server: no route handlers with request data, no middleware, no next.config redirects/headers (use `public/_redirects` / `_headers`), and images go through `src/lib/image-loader.ts`.

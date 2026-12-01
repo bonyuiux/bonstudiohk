@@ -2,14 +2,15 @@
 
 > **Agents: read this first.** Update it (newest entry at the top of "Log") when you change something significant.
 
-## Current status (2026-11-25)
+## Current status (2026-12-01)
 
-- **Code:** GitHub `bonyuiux/bonstudiohk`, branch `main`.
-- **Live site:** still on **Framer** until the domain is switched (see "Go-live checklist").
-- **What it is:** a 1:1 code replica of the Framer site (same pages, URLs, look and copy), with the enquiry form sending to WhatsApp and a marketing layer underneath (GA4, GTM, Google Ads, Meta and TikTok tags, lead events, UTM attribution, SEO).
-- **Photos:** taken from the Framer CDN at their original upload resolution (up to 7008px), then resized to a 2400px long edge in `public/images/`. The owner has the originals and can re-export any photo with `npm run photos`.
-- **Language:** English only for now. Traditional Chinese may come later (Next.js i18n routing, `/zh-hk/...`).
-- **Content editing:** decision pending (keep editing files with an AI tool, or add a visual CMS later).
+- **Live:** https://bonstudiohk.com on **Cloudflare Workers** (static files + a tiny script that redirects www). Domain and DNS are in the owner's Cloudflare account (Bonphotograph@gmail.com), zone `bonstudiohk.com`.
+- **Updates go live automatically:** every push to `main` triggers a Cloudflare Workers Build (`npx wrangler deploy`, which runs `npm run build` first via `wrangler.jsonc`). Build status: Cloudflare → Workers & Pages → bonstudiohk → Deployments.
+- **How the site is built:** Next.js static export (`output: "export"`). Photos are resized ahead of time by `scripts/build-images.mjs` into `public/img/<width>/` (WebP, gitignored) and picked by `src/lib/image-loader.ts`. Old Framer redirects and cache headers live in `public/_redirects` and `public/_headers`.
+- **DNS:** `bonstudiohk.com` and `www` are Worker custom domains (managed by Cloudflare). The Google site-verification TXT record is kept. The old Framer records were A 31.43.160.6, A 31.43.161.6 and CNAME www → sites.framer.app; add them back to roll back.
+- **Framer:** still paid. Cancel after a few days once Search Console shows the new pages being crawled.
+- **Code:** GitHub `bonyuiux/bonstudiohk`, branch `main`. Content in `src/content/`.
+- **Language:** English only for now. Traditional Chinese may come later (`/zh-hk/...`).
 
 ## Decisions
 
@@ -18,16 +19,22 @@
 - **Facebook link:** the Framer contact page said "Facebook" but had no URL, so it is left out. Add it to `site.ts` if there is a page.
 - Location captions from the Framer gallery ("Croatia, 2025"…) were not attached to specific photos in Framer, so they are not shown, to avoid labelling photos wrongly.
 
-## Go-live checklist
+## After go-live (owner)
 
-1. **Vercel:** import `bonyuiux/bonstudiohk` at vercel.com/new (Next.js preset, no settings). Add the environment variables from `.env.example`.
-2. Check the `*.vercel.app` preview on a phone: the enquiry form, the WhatsApp buttons and every page.
-3. **Domain** (Cloudflare, account Bonphotograph@gmail.com, same as bonyuiux.work). In Vercel → Settings → Domains, add `bonstudiohk.com` and `www.bonstudiohk.com`. In Cloudflare DNS, remove the Framer records (`A` 31.43.160.6 / 31.43.161.6 and `CNAME www → sites.framer.app` or similar) and add the records Vercel shows, set to **DNS only** (grey cloud), as for bonyuiux.work.
-4. **Google Search Console:** submit `/sitemap.xml`. Use URL Inspection on the home page.
-5. **GA4:** check Realtime, then mark `generate_lead` as a key event.
-6. Cancel the Framer plan once Vercel shows the domains as Valid.
+1. Google Search Console: the domain is already verified (TXT record). Submit `https://bonstudiohk.com/sitemap.xml`, then URL-inspect the home page.
+2. GA4: check Realtime, then mark `generate_lead` as a key event.
+3. Cancel Framer after a few days.
+4. Delete the unused Vercel project `bonstudiohk` (created by mistake on 2026-11-30; nothing is served from it).
+5. Then the marketing plan: Google Business Profile, reviews, answer-shaped content (see `docs/MARKETING.md`).
 
 ## Log (newest first)
+
+### 2026-12-01: Live on Cloudflare
+- Moved from "Vercel later" to Cloudflare, where the owner's domain already lives. The site is a static export served by a Worker with static assets (`wrangler.jsonc`, `worker/index.js`).
+- Cloudflare Workers Builds is connected to GitHub: each push to `main` deploys. The deploy runs the build itself (`build.command`), because the dashboard build command had been left empty.
+- Switch: Framer DNS records deleted by the owner; a watcher script attached `bonstudiohk.com` and `www` as Worker custom domains within seconds (14:10 UTC). The test domain `new.bonstudiohk.com` was removed.
+- Checked live at 1440 and 390: all 10 pages and every photo load, www → apex 301, `/home` → `/` 301, sitemap and robots OK. The only failed request seen from the session's sandbox was googletagmanager.com, which its network blocks.
+- Cloudflare API token "bonstudiohk deploy" (Workers + zone DNS write, bonstudiohk.com only) is saved as a network secret on the `bonstudiohk` cloud environment.
 
 ### 2026-11-27: Hero line, home structure
 - Hero slogan: "Framing memories in the making." The hand line is now a tapered ink stroke (thin start, swell, fine upward flick), revealed by a moving mask so it draws like a pen. The old line with its end loop looked unfinished.

@@ -9,7 +9,7 @@ This file covers what is built (phase 1) and what comes next (phases 2–3).
 
 ### Tags (switch on by adding an ID)
 
-Tags load only when their ID is set. Set the IDs in **Vercel → Project → Settings → Environment Variables**, then redeploy. On your Mac, use `.env.local`.
+Tags load only when their ID is set. Set the IDs in **Cloudflare → Workers & Pages → bonstudiohk → Settings → Build → Variables** (they're read at build time), then redeploy. On your Mac, use `.env.local`.
 
 | Variable | What it is | Where to find the ID |
 |---|---|---|
