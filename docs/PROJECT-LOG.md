@@ -29,6 +29,11 @@
 
 ## Log (newest first)
 
+### 2026-12-02: AdCopilot connection (blocked on sign-in)
+- This was still a cloud session. The environment's network blocked AdCopilot's server, so `mcp.adcopilot.cloud` was added to the `bonstudiohk` cloud environment's allowed hosts (owner approved). The server now answers, and the connector is waiting for the owner to sign in to AdCopilot.
+- Tracking checked: the live site loads GA4 `G-QFZT5G20BF` (`src/lib/marketing-config.ts`). `track()` in `src/lib/analytics.ts` sends `generate_lead` to GA4 for every lead event (`whatsapp_click`, `enquiry_submit`, `phone_click`, `email_click`). GTM, Google Ads, Meta and TikTok IDs are still empty.
+- Not done yet, because each needs the AdCopilot sign-in: mark `generate_lead` as a key event in GA4, submit `https://bonstudiohk.com/sitemap.xml` in Search Console, and schedule the AdCopilot morning check (weekdays 08:07 HKT, read-only, AdCopilot's own instructions). The morning check's instructions need the account name that AdCopilot reports.
+
 ### 2026-12-01: Live on Cloudflare
 - Moved from "Vercel later" to Cloudflare, where the owner's domain already lives. The site is a static export served by a Worker with static assets (`wrangler.jsonc`, `worker/index.js`).
 - Cloudflare Workers Builds is connected to GitHub: each push to `main` deploys. The deploy runs the build itself (`build.command`), because the dashboard build command had been left empty.
