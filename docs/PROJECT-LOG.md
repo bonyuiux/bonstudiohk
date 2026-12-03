@@ -21,18 +21,21 @@
 
 ## After go-live (owner)
 
-1. Google Search Console: the domain is already verified (TXT record). Submit `https://bonstudiohk.com/sitemap.xml`, then URL-inspect the home page.
-2. GA4: check Realtime, then mark `generate_lead` as a key event.
+1. ~~Submit the sitemap~~ (done 2026-12-02). URL-inspect the home page and request indexing in Search Console.
+2. ~~GA4: mark `generate_lead` as a key event~~ (done 2026-12-02). Link Search Console in GA4 (Admin > Product links).
 3. Cancel Framer after a few days.
 4. Delete the unused Vercel project `bonstudiohk` (created by mistake on 2026-11-30; nothing is served from it).
 5. Then the marketing plan: Google Business Profile, reviews, answer-shaped content (see `docs/MARKETING.md`).
 
 ## Log (newest first)
 
-### 2026-12-02: AdCopilot connection (blocked on sign-in)
-- This was still a cloud session. The environment's network blocked AdCopilot's server, so `mcp.adcopilot.cloud` was added to the `bonstudiohk` cloud environment's allowed hosts (owner approved). The server now answers, and the connector is waiting for the owner to sign in to AdCopilot.
-- Tracking checked: the live site loads GA4 `G-QFZT5G20BF` (`src/lib/marketing-config.ts`). `track()` in `src/lib/analytics.ts` sends `generate_lead` to GA4 for every lead event (`whatsapp_click`, `enquiry_submit`, `phone_click`, `email_click`). GTM, Google Ads, Meta and TikTok IDs are still empty.
-- Not done yet, because each needs the AdCopilot sign-in: mark `generate_lead` as a key event in GA4, submit `https://bonstudiohk.com/sitemap.xml` in Search Console, and schedule the AdCopilot morning check (weekdays 08:07 HKT, read-only, AdCopilot's own instructions). The morning check's instructions need the account name that AdCopilot reports.
+### 2026-12-03: AdCopilot set up (GA4, Search Console, morning check)
+- AdCopilot is connected and signed in as the owner's Google login. It reaches Search Console (`sc-domain:bonstudiohk.com`), GA4 (property `properties/527233051`, the one `G-QFZT5G20BF` reports to), Tag Manager (no containers; the site uses gtag directly) and Google Sheets. Google Ads is connected, but this login has no Ads account yet.
+- The cloud environment `bonstudiohk` now allows `mcp.adcopilot.cloud`, so cloud sessions can use the connector too.
+- GA4: `generate_lead` is a key event (set 2026-12-02). Last 7 days: 3 `generate_lead`, 3 `whatsapp_click`, 3 `instagram_click`, 4 `form_start`, 150 page views. `track()` in `src/lib/analytics.ts` sends `generate_lead` for every lead event.
+- Search Console: `https://bonstudiohk.com/sitemap.xml` submitted on 2026-12-02. Google read it at once (11 URLs, 0 errors, 0 warnings). None indexed yet, which is normal in the first days.
+- The AdCopilot morning check is saved as a Claude scheduled task on the owner's computer, weekdays at 08:07 HKT. AdCopilot saw its first run on 2026-12-03. It is a desktop task, so it runs only while the computer is on.
+- Still open: link Search Console to GA4 (GA4 Admin > Product links; no API for it). Open a Google Ads account when ready to advertise.
 
 ### 2026-12-01: Live on Cloudflare
 - Moved from "Vercel later" to Cloudflare, where the owner's domain already lives. The site is a static export served by a Worker with static assets (`wrangler.jsonc`, `worker/index.js`).
